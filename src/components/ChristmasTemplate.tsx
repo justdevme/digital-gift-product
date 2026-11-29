@@ -7,7 +7,8 @@ import { extractSpotifyTrackId } from "@/lib/spotify";
 import { useSpotifyController } from "@/lib/useSpotifyController";
 import { Reveal } from "@/components/Reveal";
 import { Bokeh } from "@/components/christmas/Bokeh";
-import { ChristmasIntro } from "@/components/christmas/ChristmasIntro";
+import { OrnamentIntro } from "@/components/premium/OrnamentIntro";
+import { splitNames } from "@/components/premium/parts";
 import { Snowfall } from "@/components/christmas/Snowfall";
 import { ChristmasCountdown } from "@/components/christmas/ChristmasCountdown";
 import { OrnamentIcon } from "@/components/christmas/OrnamentIcon";
@@ -33,6 +34,8 @@ export type ChristmasTemplateProps = {
   wishes: Wish[];
   /** Optional photo behind the opening scene (e.g. the couple's own tree); falls back to painted pine. */
   backgroundImage?: string;
+  /** Per-customer ornament painting (engraved with their letter); falls back to the demo ornament. */
+  introImage?: string;
   topBar?: ReactNode;
 };
 
@@ -105,12 +108,14 @@ export function ChristmasTemplate({
   milestones,
   wishes,
   backgroundImage,
+  introImage,
   topBar,
 }: ChristmasTemplateProps) {
   const [opened, setOpened] = useState(false);
   const [liveWishes, setLiveWishes] = useState<Wish[]>(wishes);
   const red = theme.primary;
   const gold = theme.accent;
+  const [to, from] = splitNames(coupleNames);
   const redDeep = shadeHex(red, -0.12);
 
   const start = parseLocalDate(startDate);
@@ -131,13 +136,15 @@ export function ChristmasTemplate({
 
   return (
     <main className="relative flex min-h-screen flex-col bg-[#0B2018] text-white scroll-smooth">
-      <ChristmasIntro
+      <OrnamentIntro
         rememberKey={slug ? `dam-say-intro-${slug}` : undefined}
         onGift={() => {
           setOpened(true);
           playSong();
         }}
-        gold={gold}
+        image={introImage}
+        to={to}
+        from={from}
       />
       {topBar}
 

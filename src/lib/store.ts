@@ -125,6 +125,7 @@ export type SitePatch = Partial<
     | "envelopeImage"
     | "sealImage"
     | "letterImage"
+    | "introImage"
     | "proposerGender"
     | "celebrationVideo"
     | "songs"

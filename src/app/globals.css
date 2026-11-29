@@ -172,69 +172,42 @@ body {
   .bokeh-dot { animation: none; }
 }
 
-/* Christmas intro: Santa flyby, parachute gift, opening burst */
-@keyframes santa-bob {
-  0%, 100% { transform: translateY(0) rotate(-1deg); }
-  50% { transform: translateY(-12px) rotate(1.5deg); }
+/* Premium scenes: confetti, floating objects, gold dust, soft rings */
+@keyframes confetti-fall {
+  0% { transform: translate3d(0, -12vh, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate3d(var(--cx, 0px), 105vh, 0) rotate(var(--cr, 540deg)); opacity: 0.9; }
 }
 
-@keyframes parachute-sway {
-  0%, 100% { transform: rotate(-4deg); }
-  50% { transform: rotate(4deg); }
+@keyframes premium-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
 }
 
-@keyframes prompt-pulse {
-  0%, 100% { opacity: 0.55; transform: translateY(0); }
-  50% { opacity: 1; transform: translateY(-3px); }
+@keyframes dust-float {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 0.9; }
+  100% { transform: translateY(-60px); opacity: 0; }
 }
 
-@keyframes glow-burst {
-  0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0; }
-  35% { opacity: 0.95; }
-  100% { transform: translate(-50%, -50%) scale(2.6); opacity: 0; }
+@keyframes ring-pulse {
+  0% { transform: scale(0.9); opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
 }
 
-@keyframes spark-out {
-  0% { transform: translate(0, 0) scale(0.3) rotate(0deg); opacity: 1; }
-  100% { transform: translate(var(--sx), var(--sy)) scale(1.1) rotate(160deg); opacity: 0; }
+@keyframes line-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
 }
 
-@keyframes garland-drop {
-  from { opacity: 0; transform: translateY(-24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes ornament-swing {
-  0%, 100% { transform: rotate(-6deg); }
-  50% { transform: rotate(6deg); }
+@keyframes smoke-rise {
+  0% { opacity: 0; transform: translateY(0) scaleY(0.4); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-14cqw) scaleY(1.6); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .no-motion-anim { animation: none !important; }
-}
-
-/* Christmas intro background: fills tall screens; on wide screens keeps the full painting and fades its sides into the matching sky/snow */
-.intro-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 100%;
-  user-select: none;
-}
-/* Wide screens: the painting fills the whole screen, anchored to the snowy field. Its top fades into a night sky (gradient, CSS moon, stars) so nothing is letterboxed. */
-.intro-wide { display: none; }
-@media (min-aspect-ratio: 4/5) {
-  .intro-bg {
-    top: auto;
-    bottom: 0;
-    height: 56%;
-    object-position: 50% 66%;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 42%);
-    mask-image: linear-gradient(180deg, transparent 0%, #000 42%);
+  [style*="premium-bob"], [style*="dust-float"], [style*="ring-pulse"], [style*="confetti-fall"] {
+    animation: none !important;
   }
-  .intro-bg-blur { display: none; }
-  .intro-wide { display: block; }
 }
-.intro-bg-blur { display: none; }

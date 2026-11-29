@@ -13,7 +13,7 @@ import Link from "next/link";
 import { FlowerVase } from "@/components/FlowerVase";
 import { DecorIcon } from "@/components/DecorIcon";
 import { WishTree } from "@/components/christmas/WishTree";
-import { TEMPLATES, getTemplate } from "@/lib/templates";
+import { PREMIUM_TEMPLATE_IDS, TEMPLATES, getTemplate } from "@/lib/templates";
 import { UploadError, uploadErrorMessage, uploadFile } from "@/lib/uploadClient";
 import { MAX_WISHES, MAX_WISH_LENGTH } from "@/lib/types";
 import type {
@@ -168,6 +168,7 @@ export default function ManagePage({
       | "envelopeImage"
       | "sealImage"
       | "letterImage"
+      | "introImage"
       | "celebrationVideo"
       | "voiceMessageUrl"
   ) {
@@ -652,6 +653,48 @@ export default function ManagePage({
           </div>
         )}
 
+        {PREMIUM_TEMPLATE_IDS.includes(data.templateId) && (
+          <div className="space-y-3 border border-wine-200 rounded-md px-4 py-4">
+            <div className="flex items-center gap-3">
+              {data.introImage ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={data.introImage}
+                  alt=""
+                  className="w-16 h-16 object-cover rounded-md border border-wine-300 shrink-0"
+                />
+              ) : (
+                <div className="w-16 h-16 rounded-md border border-dashed border-wine-300 shrink-0" />
+              )}
+              <div className="flex-1">
+                <label className="block text-xs text-wine-500 mb-1">
+                  Ảnh mở màn thiết kế riêng ({getTemplate(data.templateId)?.customNote})
+                </label>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => handleSingleImageUpload(e, "introImage")}
+                  disabled={uploading}
+                />
+                {data.introImage && (
+                  <button
+                    onClick={() => setData({ ...data, introImage: "" })}
+                    className="ml-2 text-[11px] text-wine-600 hover:underline"
+                  >
+                    xoá
+                  </button>
+                )}
+              </div>
+            </div>
+            <p className="text-[11px] text-wine-400">
+              Để trống thì dùng ảnh mẫu. Ảnh dọc tỉ lệ 9:16 sẽ đẹp nhất.
+              {data.templateId === "lam-lanh" &&
+                " Ở mẫu này, mỗi đoạn trong thư là một lời xin lỗi; dòng bắt đầu bằng dấu “-” là một lời hứa có ô tick."}
+            </p>
+            {uploadError && <p className="text-xs text-red-600">{uploadError}</p>}
+          </div>
+        )}
+
         {data.templateId !== "hop-qua" && (
           <>
             <div className="flex gap-4">
@@ -857,7 +900,7 @@ export default function ManagePage({
           </div>
         )}
 
-        {!isChristmas && (
+        {(data.templateId === "ruou-vang" || data.templateId === "hop-qua") && (
           <div>
             <label className="block text-xs text-wine-500 mb-2">
               Cắm hoa tặng

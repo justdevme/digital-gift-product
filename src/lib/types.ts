@@ -93,6 +93,8 @@ export type SiteData = {
   voiceMessageUrl?: string;
   /** Christmas template only: wishes pinned on the wish tree. */
   wishes?: Wish[];
+  /** Newer templates: made-to-order opening painting (e.g. ornament engraved with the recipient's letter). */
+  introImage?: string;
 };
 
 export type PublicSiteData = Omit<

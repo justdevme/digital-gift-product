@@ -183,6 +183,7 @@ export function parseSitePatch(input: unknown): Result<SitePatch> {
     if (b.bouquetNoteColor !== undefined) patch.bouquetNoteColor = hex(b.bouquetNoteColor, "bouquetNoteColor");
     if (b.backgroundImage !== undefined) patch.backgroundImage = mediaUrl(b.backgroundImage, "backgroundImage");
     if (b.envelopeImage !== undefined) patch.envelopeImage = mediaUrl(b.envelopeImage, "envelopeImage");
+    if (b.introImage !== undefined) patch.introImage = mediaUrl(b.introImage, "introImage");
     if (b.sealImage !== undefined) patch.sealImage = mediaUrl(b.sealImage, "sealImage");
     if (b.letterImage !== undefined) patch.letterImage = mediaUrl(b.letterImage, "letterImage");
     if (b.celebrationVideo !== undefined) patch.celebrationVideo = mediaUrl(b.celebrationVideo, "celebrationVideo");

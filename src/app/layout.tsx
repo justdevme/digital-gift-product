@@ -28,15 +28,15 @@ const siteUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "đắm say — quà Giáng sinh cho người thương",
+  title: "đắm say — quà tặng bằng một đường link",
   description:
-    "Tạo một trang web riêng cho hai người: phong bì nhung mở cùng nhạc, bưu thiếp, quyển sổ ảnh lật trang và cây điều ước.",
+    "Một trang web riêng cho người bạn thương: 5 mẫu cho Giáng sinh, sinh nhật, kỷ niệm, tỏ tình và làm lành, kèm sổ ảnh lật trang và thiết kế chữ riêng.",
   openGraph: {
     type: "website",
     locale: "vi_VN",
     siteName: "đắm say",
-    title: "đắm say — quà Giáng sinh cho người thương",
-    description: "Một trang web riêng cho hai người: ông già Noel thả quà, thiệp nhung, quyển sổ ảnh và cây điều ước.",
+    title: "đắm say — quà tặng bằng một đường link",
+    description: "5 mẫu quà cho 5 dịp: quả châu khắc tên, bánh sinh nhật, nhẫn vàng, thư niêm sáp và lời xin lỗi trên kính.",
   },
   twitter: { card: "summary_large_image" },
 };

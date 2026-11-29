@@ -4,6 +4,10 @@ import { LoveLetterTemplate } from "@/components/LoveLetterTemplate";
 import { GiftBoxTemplate } from "@/components/GiftBoxTemplate";
 import { NoteCardTemplate } from "@/components/NoteCardTemplate";
 import { ChristmasTemplate } from "@/components/ChristmasTemplate";
+import { BirthdayTemplate } from "@/components/BirthdayTemplate";
+import { AnniversaryTemplate } from "@/components/AnniversaryTemplate";
+import { ProposalTemplate } from "@/components/ProposalTemplate";
+import { ApologyTemplate } from "@/components/ApologyTemplate";
 import { getSite, toPublicSite } from "@/lib/store";
 
 export default async function SitePage({
@@ -52,9 +56,29 @@ export default async function SitePage({
         milestones={data.milestones}
         wishes={data.wishes ?? []}
         backgroundImage={data.backgroundImage}
+        introImage={data.introImage}
       />
     );
   }
+
+  const premium = {
+    slug,
+    coupleNames: data.coupleNames,
+    startDate: data.startDate,
+    theme: data.theme,
+    letterTitle: data.letterTitle,
+    letterBody: data.letterBody,
+    songTitle: data.songTitle,
+    songArtist: data.songArtist,
+    songUrl: data.songUrl,
+    photos: data.photos,
+    milestones: data.milestones,
+    introImage: data.introImage,
+  };
+  if (data.templateId === "sinh-nhat") return <BirthdayTemplate {...premium} />;
+  if (data.templateId === "ky-niem") return <AnniversaryTemplate {...premium} />;
+  if (data.templateId === "to-tinh") return <ProposalTemplate {...premium} />;
+  if (data.templateId === "lam-lanh") return <ApologyTemplate {...premium} />;
 
   if (data.templateId === "hop-qua") {
     return (

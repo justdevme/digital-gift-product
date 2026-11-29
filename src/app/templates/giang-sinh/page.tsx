@@ -3,8 +3,8 @@ import { ChristmasTemplate } from "@/components/ChristmasTemplate";
 import { TemplateTopBar } from "@/components/TemplateTopBar";
 
 export const metadata: Metadata = {
-  title: "Mẫu Giáng sinh — đắm say",
-  description: "Xem thử mẫu trang Giáng sinh dành cho cặp đôi: tuyết rơi, thư, nhạc và cây thông.",
+  title: "Quả châu ước nguyện (Giáng sinh) — đắm say",
+  description: "Xem thử mẫu Giáng sinh: quả châu khắc tên, hộp quà nhung, bưu thiếp, sổ ảnh lật trang và cây thông điều ước.",
 };
 
 export default function TemplateGiangSinh() {
