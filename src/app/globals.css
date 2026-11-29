@@ -1,26 +1,251 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --font-sans: var(--font-sans);
+  --font-voice: var(--font-voice);
+  --font-handwriting: var(--font-handwriting);
+  --font-script: "Pinyon Script", "Charmonman", cursive;
+  --font-hand: "Playwrite VN", "Charmonman", cursive;
+  --font-cormorant: "Cormorant Garamond", ui-serif, Georgia, serif;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-wine-50: #FBF6F1;
+  --color-wine-100: #F3E2D7;
+  --color-wine-200: #E7D9CE;
+  --color-wine-300: #D8B9A8;
+  --color-wine-400: #B07C6C;
+  --color-wine-500: #8A5A63;
+  --color-wine-600: #7D2C39;
+  --color-wine-700: #6B1E2C;
+  --color-wine-800: #5C1A26;
+  --color-wine-900: #3D1119;
+  --color-gold: #E8C9B4;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-cream: #FBF6F1;
+  --color-wine-ink: #5C3A40;
+
+  --color-pine-950: #0B2018;
+  --color-pine-900: #102C21;
+  --color-pine-800: #163828;
+  --color-pine-700: #1F4D3A;
+  --color-pine-600: #2C6A50;
+  --color-pine-100: #DCE9E1;
+  --color-berry: #B3261E;
+  --color-berry-dark: #8E1C16;
+  --color-xmas-gold: #D4A44C;
+  --color-xmas-gold-soft: #F1DEB4;
+  --color-snow: #FBF8F3;
+  --color-velvet: #A52A21;
+  --color-velvet-deep: #7A1812;
+  --color-xmas-red: #8E1C16;
+  --color-paper: #F1EBE0;
+  --color-gold-leaf: #D2AE5C;
+  --color-xmas-ink: #23352C;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-wine-ink);
+}
+
+@keyframes snow-fall {
+  0% { transform: translate3d(0, -10vh, 0); }
+  100% { transform: translate3d(var(--snow-drift, 20px), 110vh, 0); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes seal-pop {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  40% { transform: translate(-50%, -50%) scale(1.12); }
+  100% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+}
+
+.snowflake {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  background: #fff;
+  pointer-events: none;
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.twinkle {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.float-soft {
+  animation: float-soft 5s ease-in-out infinite;
+}
+
+.rise-in {
+  animation: rise-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    display: none;
+  }
+  .twinkle,
+  .float-soft,
+  .rise-in {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+
+/* Postage-stamp perforation: scalloped notches cut into all four edges. */
+.stamp-edge {
+  --notch: 8px;
+  --pitch: 22px;
+  -webkit-mask:
+    linear-gradient(#000, #000) center / calc(100% - var(--pitch) / 2) calc(100% - var(--pitch) / 2) no-repeat,
+    radial-gradient(circle var(--notch) at 50% 0, #0000 calc(var(--notch) - 0.5px), #000 var(--notch)) 0 0 / var(--pitch) calc(var(--pitch) / 2) repeat-x,
+    radial-gradient(circle var(--notch) at 50% 100%, #0000 calc(var(--notch) - 0.5px), #000 var(--notch)) 0 100% / var(--pitch) calc(var(--pitch) / 2) repeat-x,
+    radial-gradient(circle var(--notch) at 0 50%, #0000 calc(var(--notch) - 0.5px), #000 var(--notch)) 0 0 / calc(var(--pitch) / 2) var(--pitch) repeat-y,
+    radial-gradient(circle var(--notch) at 100% 50%, #0000 calc(var(--notch) - 0.5px), #000 var(--notch)) 100% 0 / calc(var(--pitch) / 2) var(--pitch) repeat-y;
+  mask:
+    linear-gradient(#000, #000) center / calc(100% - var(--pitch) / 2) calc(100% - var(--pitch) / 2) no-repeat,
+    radial-gradient(circle var(--notch) at 50% 0, #0000 calc(var(--notch) - 0.5px), #000 var(--notch)) 0 0 / var(--pitch) calc(var(--pitch) / 2) repeat-x,
+    radial-gradient(circle var(--notch) at 50% 100%, #0000 calc(var(--notch) - 0.5px), #000 var(--notch)) 0 100% / var(--pitch) calc(var(--pitch) / 2) repeat-x,
+    radial-gradient(circle var(--notch) at 0 50%, #0000 calc(var(--notch) - 0.5px), #000 var(--notch)) 0 0 / calc(var(--pitch) / 2) var(--pitch) repeat-y,
+    radial-gradient(circle var(--notch) at 100% 50%, #0000 calc(var(--notch) - 0.5px), #000 var(--notch)) 100% 0 / calc(var(--pitch) / 2) var(--pitch) repeat-y;
+}
+
+/* Fine paper grain and velvet pile, drawn with an inline SVG noise filter (no image files). */
+.paper-grain {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .28  0 0 0 0 .2  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.velvet {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23v)'/%3E%3C/svg%3E");
+}
+
+@keyframes bokeh-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: var(--bokeh-o, 0.7); }
+  50% { transform: translate3d(var(--bokeh-dx, 6px), var(--bokeh-dy, -10px), 0) scale(1.18); opacity: 1; }
+}
+
+.bokeh-dot {
+  position: absolute;
+  border-radius: 9999px;
+  animation: bokeh-drift 5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bokeh-dot { animation: none; }
+}
+
+/* Christmas intro: Santa flyby, parachute gift, opening burst */
+@keyframes santa-bob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-12px) rotate(1.5deg); }
+}
+
+@keyframes parachute-sway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes prompt-pulse {
+  0%, 100% { opacity: 0.55; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-3px); }
+}
+
+@keyframes glow-burst {
+  0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0; }
+  35% { opacity: 0.95; }
+  100% { transform: translate(-50%, -50%) scale(2.6); opacity: 0; }
+}
+
+@keyframes spark-out {
+  0% { transform: translate(0, 0) scale(0.3) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--sx), var(--sy)) scale(1.1) rotate(160deg); opacity: 0; }
+}
+
+@keyframes garland-drop {
+  from { opacity: 0; transform: translateY(-24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ornament-swing {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .no-motion-anim { animation: none !important; }
+}
+
+/* Christmas intro background: fills tall screens; on wide screens keeps the full painting and fades its sides into the matching sky/snow */
+.intro-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+  user-select: none;
+}
+@media (min-aspect-ratio: 4/5) {
+  .intro-bg {
+    left: 50%;
+    right: auto;
+    width: auto;
+    max-width: none;
+    transform: translateX(-50%);
+    object-fit: contain;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  }
+}
+
+/* Wide screens only: a blurred, stretched copy of the painting fills the sides so the sky and snow continue past the sharp centre */
+.intro-bg-blur { display: none; }
+@media (min-aspect-ratio: 4/5) {
+  .intro-bg-blur {
+    display: block;
+    position: absolute;
+    inset: -40px;
+    width: calc(100% + 80px);
+    height: calc(100% + 80px);
+    object-fit: fill;
+    filter: blur(70px) saturate(1.05);
+  }
 }
