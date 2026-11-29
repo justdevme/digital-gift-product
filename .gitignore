@@ -32,10 +32,24 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
 
+# uploaded photos (local dev storage)
+/public/uploads/*
+!/public/uploads/.gitkeep
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local dev logs and customer data
+nextdev.*.log
+/data/
+/supabase/.temp
+/supabase/.branches
+
+# local review captures
+/screenshots/
