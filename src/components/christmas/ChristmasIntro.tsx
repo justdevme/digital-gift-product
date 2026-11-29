@@ -170,8 +170,38 @@ export function ChristmasIntro({ rememberKey, onGift, gold = "#E0B450" }: Christ
       }}
     >
       {/* night landscape painted by the artist: moon, firs, snowy field */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/christmas-intro/bg.webp" alt="" aria-hidden className="intro-bg-blur" draggable={false} />
+      {/* wide screens only: night sky behind the painting's faded top edge */}
+      <div
+        aria-hidden
+        className="intro-wide absolute inset-0"
+        style={{ background: "linear-gradient(180deg, #03222E 0%, #07404F 38%, #0E5A66 62%)" }}
+      >
+        {Array.from({ length: 70 }, (_, i) => (
+          <span
+            key={i}
+            className="twinkle absolute rounded-full bg-white"
+            style={{
+              left: `${(i * 37 + 9) % 100}%`,
+              top: `${(i * 23 + 5) % 60}%`,
+              width: 1 + (i % 3),
+              height: 1 + (i % 3),
+              animationDelay: `${(i % 9) * 0.35}s`,
+              opacity: 0.7,
+            }}
+          />
+        ))}
+        <span
+          className="absolute rounded-full"
+          style={{
+            right: "11%",
+            top: "6%",
+            width: "min(17vw, 250px)",
+            aspectRatio: "1",
+            background: "radial-gradient(circle at 36% 30%, #FFF9D6 0%, #F6E7A0 45%, #E2C878 100%)",
+            boxShadow: "0 0 60px 20px rgba(255,240,170,.35), 0 0 180px 70px rgba(255,240,170,.15)",
+          }}
+        />
+      </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/christmas-intro/bg.webp" alt="" aria-hidden className="intro-bg" draggable={false} />
 

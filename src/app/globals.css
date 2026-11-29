@@ -223,29 +223,18 @@ body {
   object-position: 50% 100%;
   user-select: none;
 }
+/* Wide screens: the painting fills the whole screen, anchored to the snowy field. Its top fades into a night sky (gradient, CSS moon, stars) so nothing is letterboxed. */
+.intro-wide { display: none; }
 @media (min-aspect-ratio: 4/5) {
   .intro-bg {
-    left: 50%;
-    right: auto;
-    width: auto;
-    max-width: none;
-    transform: translateX(-50%);
-    object-fit: contain;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+    top: auto;
+    bottom: 0;
+    height: 56%;
+    object-position: 50% 66%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 42%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 42%);
   }
+  .intro-bg-blur { display: none; }
+  .intro-wide { display: block; }
 }
-
-/* Wide screens only: a blurred, stretched copy of the painting fills the sides so the sky and snow continue past the sharp centre */
 .intro-bg-blur { display: none; }
-@media (min-aspect-ratio: 4/5) {
-  .intro-bg-blur {
-    display: block;
-    position: absolute;
-    inset: -40px;
-    width: calc(100% + 80px);
-    height: calc(100% + 80px);
-    object-fit: fill;
-    filter: blur(70px) saturate(1.05);
-  }
-}
