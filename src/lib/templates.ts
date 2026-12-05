@@ -79,10 +79,10 @@ export const TEMPLATES: TemplateInfo[] = [
     name: "Năm của mình · Wrapped",
     occasion: "Tổng kết năm",
     description:
-      "Một năm yêu nhau kể bằng những trang story rực màu: số ngày bên nhau, bài hát của năm, số tin nhắn, món ăn chung, top khoảnh khắc, và tấm thẻ tổng kết để chụp màn hình khoe.",
-    defaultTheme: { primary: "#121212", accent: "#C6F432" },
+      "Một năm yêu nhau kể bằng những trang story tông rượu vang: số ngày bên nhau, bài hát của năm, số tin nhắn, món ăn chung, top khoảnh khắc, và tấm thẻ tổng kết để chụp màn hình khoe.",
+    defaultTheme: { primary: "#3D1119", accent: "#D2AE5C" },
     cover: "/premium/wrapped.webp",
-    coverBg: "#121212",
+    coverBg: "#3D1119",
     customNote: "các con số, màu sắc và tấm thẻ tổng kết theo năm của hai bạn",
     badge: "mới",
   },

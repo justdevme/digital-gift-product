@@ -42,12 +42,14 @@ function readBody(body: string) {
 }
 
 const PALETTE = [
-  { bg: "#FF4FA3", fg: "#22061A", a: "#FFD23F", b: "#2B1BFF" },
-  { bg: "#C6F432", fg: "#132100", a: "#6C3CF0", b: "#FF4FA3" },
-  { bg: "#6C3CF0", fg: "#F6F0FF", a: "#FF7AC6", b: "#C6F432" },
-  { bg: "#FF6B2C", fg: "#200A00", a: "#2B1BFF", b: "#FFD23F" },
-  { bg: "#2D6BFF", fg: "#F2F6FF", a: "#FFD23F", b: "#FF4FA3" },
+  { bg: "#5C1A26", fg: "#FBF6F1", a: "#6B1E2C", b: "#D2AE5C" },
+  { bg: "#FBF6F1", fg: "#3D1119", a: "#F3E2D7", b: "#B07C6C" },
+  { bg: "#3D1119", fg: "#F3E2D7", a: "#4E1621", b: "#D2AE5C" },
+  { bg: "#F3E2D7", fg: "#5C1A26", a: "#E7D9CE", b: "#7D2C39" },
+  { bg: "#7D2C39", fg: "#FBF6F1", a: "#8A3443", b: "#E8C9B4" },
 ];
+
+const INK = "#2A0B12";
 
 const SLIDE_MS = 6500;
 
@@ -59,22 +61,23 @@ function formatDate(d: Date) {
 
 /** Big flat shapes behind each slide; the arrangement changes with the slide index. */
 function Shapes({ i, a, b }: { i: number; a: string; b: string }) {
+  const ring = (w: string) => `${w} solid ${b}`;
   const layouts: CSSProperties[][] = [
     [
-      { width: "70cqw", height: "70cqw", left: "-22cqw", top: "-14cqw", borderRadius: "50%", background: a },
-      { width: "46cqw", height: "46cqw", right: "-12cqw", bottom: "8%", borderRadius: "50%", border: `5cqw solid ${b}` },
+      { width: "86cqw", height: "86cqw", left: "-30cqw", top: "-24cqw", borderRadius: "50%", background: a },
+      { width: "52cqw", height: "52cqw", right: "-16cqw", bottom: "10%", borderRadius: "50%", border: ring("0.5cqw") },
     ],
     [
-      { width: "120cqw", height: "26cqw", left: "-10cqw", top: "12%", background: a, transform: "rotate(-14deg)" },
-      { width: "40cqw", height: "40cqw", right: "-8cqw", bottom: "-6cqw", background: b, borderRadius: "50% 50% 0 50%" },
+      { width: "70cqw", height: "70cqw", right: "-26cqw", top: "-8cqw", borderRadius: "50%", background: a },
+      { width: "34cqw", height: "34cqw", left: "8cqw", bottom: "7%", borderRadius: "50%", border: ring("0.5cqw") },
     ],
     [
-      { width: "58cqw", height: "58cqw", right: "-18cqw", top: "6%", borderRadius: "50%", background: a },
-      { width: "34cqw", height: "34cqw", left: "-6cqw", bottom: "12%", background: b, transform: "rotate(45deg)" },
+      { width: "100cqw", height: "100cqw", left: "-20cqw", bottom: "-62cqw", borderRadius: "50%", background: a },
+      { width: "22cqw", height: "22cqw", right: "10cqw", top: "12%", borderRadius: "50%", border: ring("0.5cqw") },
     ],
     [
-      { width: "90cqw", height: "90cqw", left: "5cqw", bottom: "-58cqw", borderRadius: "50%", border: `6cqw solid ${a}` },
-      { width: "28cqw", height: "28cqw", right: "8cqw", top: "9%", borderRadius: "50%", background: b },
+      { width: "76cqw", height: "76cqw", right: "-30cqw", bottom: "-20cqw", borderRadius: "50%", background: a },
+      { width: "60cqw", height: "60cqw", left: "-22cqw", top: "8%", borderRadius: "50%", border: ring("0.4cqw") },
     ],
   ];
   return (
@@ -92,14 +95,14 @@ function Shapes({ i, a, b }: { i: number; a: string; b: string }) {
 
 function Pop({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   return (
-    <div className={className} style={{ animation: `wrapped-pop 0.7s ${delay}ms cubic-bezier(.2,1.4,.4,1) both` }}>
+    <div className={className} style={{ animation: `wrapped-pop 0.7s ${delay}ms cubic-bezier(.2,.8,.2,1) both` }}>
       {children}
     </div>
   );
 }
 
 function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="text-[3.6cqw] font-semibold uppercase tracking-[0.18em] opacity-80">{children}</p>;
+  return <p className="text-[2.9cqw] font-medium uppercase tracking-[0.32em] opacity-75">{children}</p>;
 }
 
 /* ------------------------------------------------------------------ template */
@@ -157,11 +160,11 @@ export function WrappedTemplate({
         <Shapes i={0} a={PALETTE[0].a} b={PALETTE[0].b} />
         <div className="relative flex h-full flex-col justify-center px-[8cqw]">
           <Pop><Eyebrow>{year} của {to} & {from || "anh"}</Eyebrow></Pop>
-          <Pop delay={150}><p className="mt-[4cqw] text-[8cqw] font-extrabold leading-[1.05]">Năm nay, mình đã bên nhau</p></Pop>
+          <Pop delay={150}><p className="mt-[4cqw] text-[8cqw] font-voice font-medium leading-[1.18]">Năm nay, mình đã bên nhau</p></Pop>
           <Pop delay={400}>
-            <p className="text-[34cqw] font-extrabold leading-[0.9] tracking-tight">{daysThisYear}</p>
+            <p className="text-[34cqw] font-cormorant font-light italic leading-[0.85]">{daysThisYear}</p>
           </Pop>
-          <Pop delay={600}><p className="text-[8cqw] font-extrabold">ngày.</p></Pop>
+          <Pop delay={600}><p className="mt-[3cqw] text-[8cqw] font-voice font-medium">ngày.</p></Pop>
           <Pop delay={900}>
             <p className="mt-[6cqw] max-w-[80%] text-[4cqw] font-medium leading-snug opacity-85">
               Tổng cộng {totalDays.toLocaleString("vi-VN")} ngày, kể từ {formatDate(start)}.
@@ -174,12 +177,12 @@ export function WrappedTemplate({
 
   slides.push({
     key: "song",
-    bg: "#121212",
-    fg: "#FFFFFF",
+    bg: INK,
+    fg: "#F3E2D7",
     auto: true,
     body: (
       <>
-        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(circle at 50% 38%, #6C3CF0 0%, rgba(108,60,240,0) 60%)" }} />
+        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(circle at 50% 36%, #6B1E2C 0%, rgba(107,30,44,0) 62%)" }} />
         <div className="relative flex h-full flex-col items-center px-[8cqw] pt-[22cqw] text-center">
           <Pop><Eyebrow>bài hát của năm</Eyebrow></Pop>
           <Pop delay={200} className="mt-[8cqw]">
@@ -187,15 +190,15 @@ export function WrappedTemplate({
               aria-hidden
               className="relative h-[56cqw] w-[56cqw] rounded-full shadow-2xl"
               style={{
-                background: "repeating-radial-gradient(circle, #1c1c1c 0 1.2cqw, #2a2a2a 1.2cqw 1.5cqw)",
+                background: "repeating-radial-gradient(circle, #1a070b 0 1.2cqw, #2c0e15 1.2cqw 1.5cqw)",
                 animation: "wrapped-spin 6s linear infinite",
               }}
             >
-              <span className="absolute left-1/2 top-1/2 h-[20cqw] w-[20cqw] -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: "linear-gradient(135deg,#FF4FA3,#FFD23F)" }} />
-              <span className="absolute left-1/2 top-1/2 h-[3cqw] w-[3cqw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#121212]" />
+              <span className="absolute left-1/2 top-1/2 h-[20cqw] w-[20cqw] -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: "linear-gradient(135deg,#7D2C39,#D2AE5C)" }} />
+              <span className="absolute left-1/2 top-1/2 h-[3cqw] w-[3cqw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2A0B12]" />
             </div>
           </Pop>
-          <Pop delay={500}><p className="mt-[8cqw] text-[9cqw] font-extrabold leading-[1.05]">{songTitle || "Bài hát của mình"}</p></Pop>
+          <Pop delay={500}><p className="mt-[8cqw] text-[9cqw] font-voice font-medium leading-[1.18]">{songTitle || "Bài hát của mình"}</p></Pop>
           <Pop delay={650}><p className="mt-[2cqw] text-[4.6cqw] opacity-70">{songArtist}</p></Pop>
           <Pop delay={900}><p className="mt-[5cqw] text-[3.8cqw] opacity-80">Bài mình mở đi mở lại nhiều nhất năm nay.</p></Pop>
         </div>
@@ -215,9 +218,9 @@ export function WrappedTemplate({
           <Shapes i={i + 1} a={p.a} b={p.b} />
           <div className="relative flex h-full flex-col justify-center px-[8cqw]">
             <Pop><Eyebrow>con số thứ {i + 1}</Eyebrow></Pop>
-            <Pop delay={150}><p className="mt-[3cqw] text-[8cqw] font-extrabold leading-[1.08]">{s.label}</p></Pop>
+            <Pop delay={150}><p className="mt-[3cqw] text-[8cqw] font-voice font-medium leading-[1.18]">{s.label}</p></Pop>
             <Pop delay={420}>
-              <p className={`mt-[3cqw] font-extrabold leading-[0.95] tracking-tight ${long ? "text-[15cqw]" : "text-[26cqw]"}`}>{s.value}</p>
+              <p className={`mt-[3cqw] font-cormorant font-light italic leading-[0.9] ${long ? "text-[17cqw]" : "text-[30cqw]"}`}>{s.value}</p>
             </Pop>
             {s.note && (
               <Pop delay={750}><p className="mt-[5cqw] max-w-[85%] text-[4.6cqw] font-medium leading-snug opacity-85">{s.note}</p></Pop>
@@ -232,19 +235,19 @@ export function WrappedTemplate({
     const p = PALETTE[2];
     slides.push({
       key: "moments",
-      bg: "#121212",
-      fg: "#FFFFFF",
+      bg: INK,
+      fg: "#F3E2D7",
       auto: true,
       body: (
         <div className="relative flex h-full flex-col justify-center px-[8cqw]">
           <Pop><Eyebrow>top khoảnh khắc</Eyebrow></Pop>
-          <Pop delay={120}><p className="mt-[2cqw] text-[9cqw] font-extrabold leading-[1.05]">Những ngày mình nhớ nhất</p></Pop>
+          <Pop delay={120}><p className="mt-[2cqw] text-[9cqw] font-voice font-medium leading-[1.18]">Những ngày mình nhớ nhất</p></Pop>
           <ol className="mt-[7cqw] space-y-[4cqw]">
             {moments.map((m, i) => (
               <li key={m.id} className="flex items-baseline gap-[4cqw]" style={{ animation: `wrapped-rise 0.6s ${300 + i * 160}ms both` }}>
-                <span className="w-[9cqw] shrink-0 text-[9cqw] font-extrabold leading-none" style={{ color: i === 0 ? p.b : "#FFFFFF66" }}>{i + 1}</span>
+                <span className="w-[9cqw] shrink-0 font-cormorant text-[10cqw] font-light italic leading-none" style={{ color: i === 0 ? p.b : "#F3E2D766" }}>{i + 1}</span>
                 <span className="min-w-0">
-                  <span className="block truncate text-[5.4cqw] font-bold leading-tight">{m.title}</span>
+                  <span className="block truncate text-[5.4cqw] font-voice font-medium leading-tight">{m.title}</span>
                   <span className="block text-[3.4cqw] opacity-60">{formatDate(parseLocalDate(m.date))}</span>
                 </span>
               </li>
@@ -267,13 +270,13 @@ export function WrappedTemplate({
           <Shapes i={3} a={p.a} b={p.b} />
           <div className="relative flex h-full flex-col px-[7cqw] pt-[16cqw]">
             <Pop><Eyebrow>trong ảnh</Eyebrow></Pop>
-            <Pop delay={120}><p className="mt-[2cqw] text-[9cqw] font-extrabold leading-[1.05]">Năm của mình trông như này</p></Pop>
+            <Pop delay={120}><p className="mt-[2cqw] text-[9cqw] font-voice font-medium leading-[1.18]">Năm của mình trông như này</p></Pop>
             <div className="mt-[7cqw] grid grid-cols-2 gap-[4cqw]">
               {pics.map((ph, i) => (
                 <div
                   key={ph.id}
                   className="aspect-square overflow-hidden rounded-[3cqw] border-[1.6cqw] border-white shadow-xl"
-                  style={{ transform: `rotate(${tilts[i]}deg)`, animation: `wrapped-pop 0.6s ${300 + i * 140}ms cubic-bezier(.2,1.4,.4,1) both` }}
+                  style={{ transform: `rotate(${tilts[i]}deg)`, animation: `wrapped-pop 0.6s ${300 + i * 140}ms cubic-bezier(.2,.8,.2,1) both` }}
                 >
                   <img src={ph.url} alt="" className="h-full w-full object-cover" draggable={false} />
                 </div>
@@ -296,7 +299,7 @@ export function WrappedTemplate({
           <Shapes i={2} a={p.a} b={p.b} />
           <div className="relative flex h-full flex-col justify-center px-[8cqw]">
             <Pop><Eyebrow>lời muốn nói</Eyebrow></Pop>
-            <Pop delay={120}><p className="mt-[2cqw] text-[10cqw] font-extrabold leading-[1.02]">{letterTitle || `Gửi ${to}`}</p></Pop>
+            <Pop delay={120}><p className="mt-[2cqw] text-[10cqw] font-voice font-medium leading-[1.15]">{letterTitle || `Gửi ${to}`}</p></Pop>
             <div className="mt-[6cqw] space-y-[3cqw]">
               {message.slice(0, 6).map((l, i) => (
                 <p key={i} className="text-[4.8cqw] font-medium leading-snug" style={{ animation: `wrapped-rise 0.6s ${400 + i * 220}ms both` }}>
@@ -304,53 +307,53 @@ export function WrappedTemplate({
                 </p>
               ))}
             </div>
-            {from && <Pop delay={600 + message.length * 220}><p className="mt-[6cqw] text-[4.4cqw] font-bold">— {from}</p></Pop>}
+            {from && <Pop delay={600 + message.length * 220}><p className="mt-[6cqw] text-[4.4cqw] font-voice font-medium">— {from}</p></Pop>}
           </div>
         </>
       ),
     });
   }
 
-  const accent = theme.accent || "#C6F432";
+  const accent = theme.accent || "#D2AE5C";
   slides.push({
     key: "summary",
-    bg: "#121212",
-    fg: "#FFFFFF",
+    bg: INK,
+    fg: "#F3E2D7",
     auto: false,
     body: (
       <div className="relative flex h-full flex-col items-center justify-center px-[6cqw]">
         <Pop className="w-full">
-          <div className="w-full overflow-hidden rounded-[5cqw] p-[6cqw] text-[#121212]" style={{ backgroundColor: accent }}>
+          <div className="w-full overflow-hidden rounded-[4cqw] border p-[6cqw] text-[#3D1119] shadow-2xl" style={{ backgroundColor: "#FBF6F1", borderColor: accent }}>
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-[3.2cqw] font-semibold uppercase tracking-[0.2em] opacity-70">wrapped {year}</p>
-                <p className="mt-[1cqw] text-[8cqw] font-extrabold leading-[1.02]">{to}{from ? ` & ${from}` : ""}</p>
+                <p className="mt-[1cqw] text-[8cqw] font-voice font-medium leading-[1.15]">{to}{from ? ` & ${from}` : ""}</p>
               </div>
-              <span aria-hidden className="text-[9cqw] leading-none">♥</span>
+              <span aria-hidden className="text-[7cqw] leading-none" style={{ color: accent }}>♥</span>
             </div>
             <div className="mt-[6cqw] grid grid-cols-2 gap-x-[4cqw] gap-y-[5cqw]">
               <div>
                 <p className="text-[3cqw] font-semibold uppercase tracking-[0.12em] opacity-65">bên nhau</p>
-                <p className="text-[9cqw] font-extrabold leading-none">{totalDays.toLocaleString("vi-VN")}</p>
+                <p className="text-[11cqw] font-cormorant font-light italic leading-none">{totalDays.toLocaleString("vi-VN")}</p>
                 <p className="text-[3.2cqw] font-medium">ngày</p>
               </div>
               <div>
                 <p className="text-[3cqw] font-semibold uppercase tracking-[0.12em] opacity-65">{headline.label}</p>
-                <p className="break-words text-[7cqw] font-extrabold leading-none">{headline.value}</p>
+                <p className="break-words font-cormorant text-[8cqw] font-light italic leading-none">{headline.value}</p>
               </div>
               <div className="col-span-2">
                 <p className="text-[3cqw] font-semibold uppercase tracking-[0.12em] opacity-65">bài hát của năm</p>
-                <p className="truncate text-[5.6cqw] font-extrabold leading-tight">{songTitle || "—"}</p>
+                <p className="truncate text-[5.6cqw] font-voice font-medium leading-tight">{songTitle || "—"}</p>
                 <p className="truncate text-[3.4cqw] font-medium opacity-75">{songArtist}</p>
               </div>
               {moments[0] && (
                 <div className="col-span-2">
                   <p className="text-[3cqw] font-semibold uppercase tracking-[0.12em] opacity-65">khoảnh khắc số 1</p>
-                  <p className="truncate text-[5.6cqw] font-extrabold leading-tight">{moments[0].title}</p>
+                  <p className="truncate text-[5.6cqw] font-voice font-medium leading-tight">{moments[0].title}</p>
                 </div>
               )}
             </div>
-            <p className="mt-[6cqw] border-t border-[#121212]/20 pt-[3cqw] text-[3cqw] font-medium opacity-70">
+            <p className="mt-[6cqw] border-t border-[#3D1119]/15 font-cormorant text-[4cqw] italic pt-[3cqw] opacity-80">
               Năm sau mình làm tiếp nhé.
             </p>
           </div>
@@ -363,7 +366,7 @@ export function WrappedTemplate({
             type="button"
             data-no-nav
             onClick={() => setIndex(0)}
-            className="mt-[4cqw] min-h-[44px] rounded-full border border-white/30 px-[7cqw] text-[3.8cqw] font-semibold"
+            className="mt-[4cqw] min-h-[44px] rounded-full border border-[#F3E2D7]/35 px-[7cqw] text-[3.8cqw] font-semibold"
           >
             xem lại từ đầu
           </button>
@@ -411,7 +414,7 @@ export function WrappedTemplate({
   }
 
   return (
-    <main className="relative flex min-h-dvh flex-col bg-[#0A0A0A] font-sans text-white">
+    <main className="relative flex min-h-dvh flex-col bg-[#1E080D] font-sans text-[#FBF6F1]">
       {topBar}
 
       <div
@@ -423,26 +426,26 @@ export function WrappedTemplate({
         }}
       >
         {/* wide screens: the slide colour washes the sides */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 transition-colors duration-700" style={{ backgroundColor: started ? slide.bg : "#121212", opacity: 0.35 }} />
+        <div aria-hidden className="pointer-events-none absolute inset-0 transition-colors duration-700" style={{ backgroundColor: started ? slide.bg : INK, opacity: 0.4 }} />
 
         <div
           className="relative h-dvh max-h-[100dvh] w-full max-w-[min(100vw,calc(100dvh*9/16))] select-none overflow-hidden sm:rounded-[28px] sm:shadow-2xl"
           style={{ containerType: "inline-size" }}
         >
           {!started ? (
-            <div className="absolute inset-0 flex flex-col bg-[#121212] text-white">
+            <div className="absolute inset-0 flex flex-col text-[#FBF6F1]" style={{ background: "radial-gradient(120% 80% at 50% 30%, #6B1E2C 0%, #3D1119 55%, #2A0B12 100%)" }}>
               <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-                <span className="absolute block h-[80cqw] w-[80cqw] rounded-full" style={{ left: "-30cqw", top: "-20cqw", background: "#FF4FA3", animation: "wrapped-drift 10s ease-in-out infinite alternate" }} />
-                <span className="absolute block h-[60cqw] w-[60cqw] rounded-full" style={{ right: "-24cqw", top: "34%", background: "#6C3CF0", animation: "wrapped-drift 12s 1s ease-in-out infinite alternate" }} />
-                <span className="absolute block h-[70cqw] w-[70cqw]" style={{ left: "-10cqw", bottom: "-30cqw", background: "#C6F432", borderRadius: "50% 50% 0 50%", animation: "wrapped-drift 14s 2s ease-in-out infinite alternate" }} />
+                <span className="absolute block h-[80cqw] w-[80cqw] rounded-full" style={{ left: "-30cqw", top: "-20cqw", background: "#7D2C39", opacity: 0.55, animation: "wrapped-drift 10s ease-in-out infinite alternate" }} />
+                <span className="absolute block h-[60cqw] w-[60cqw] rounded-full" style={{ right: "-24cqw", top: "34%", border: "0.4cqw solid #D2AE5C", animation: "wrapped-drift 12s 1s ease-in-out infinite alternate" }} />
+                <span className="absolute block h-[70cqw] w-[70cqw]" style={{ left: "-10cqw", bottom: "-30cqw", background: "#5C1A26", borderRadius: "50%", animation: "wrapped-drift 14s 2s ease-in-out infinite alternate" }} />
               </div>
               <div className="relative flex flex-1 flex-col justify-center px-[8cqw]">
-                <Pop><p className="text-[4cqw] font-semibold uppercase tracking-[0.22em]">wrapped · bản cặp đôi</p></Pop>
+                <Pop><p className="text-[3cqw] font-medium uppercase tracking-[0.36em]" style={{ color: "#D2AE5C" }}>wrapped · bản cặp đôi</p></Pop>
                 <Pop delay={150}>
-                  <p className="mt-[2cqw] text-[31cqw] font-extrabold leading-[0.85] tracking-tighter">{year}</p>
+                  <p className="mt-[2cqw] text-[31cqw] font-cormorant font-light italic leading-[0.85]">{year}</p>
                 </Pop>
                 <Pop delay={350}>
-                  <p className="mt-[4cqw] text-[9cqw] font-extrabold leading-[1.02]">
+                  <p className="mt-[4cqw] text-[9cqw] font-voice font-medium leading-[1.15]">
                     Năm của {to}
                     {from ? ` & ${from}` : ""}
                   </p>
@@ -453,8 +456,7 @@ export function WrappedTemplate({
                 <button
                   type="button"
                   onClick={begin}
-                  className="min-h-[52px] rounded-full bg-white px-[12cqw] text-[4.4cqw] font-bold text-[#121212] transition-transform hover:scale-105"
-                  style={{ animation: "wrapped-pop 0.7s 800ms cubic-bezier(.2,1.4,.4,1) both" }}
+                  className="min-h-[52px] rounded-full px-[12cqw] text-[3.6cqw] font-medium uppercase tracking-[0.24em] text-[#2A0B12] transition-transform hover:scale-105" style={{ backgroundColor: "#D2AE5C", animation: "wrapped-pop 0.7s 800ms cubic-bezier(.2,.8,.2,1) both" }}
                 >
                   bắt đầu
                 </button>
@@ -521,10 +523,10 @@ export function WrappedTemplate({
 
           {started && (
             <div className="absolute bottom-[3cqw] left-0 right-0 z-10 hidden justify-between px-[3cqw] sm:flex" data-no-nav>
-              <button type="button" onClick={() => go(-1)} aria-label="Trang trước" className="h-11 w-11 rounded-full bg-black/25 text-lg text-white backdrop-blur" style={{ visibility: index === 0 ? "hidden" : "visible" }}>
+              <button type="button" onClick={() => go(-1)} aria-label="Trang trước" className="h-11 w-11 rounded-full bg-[#2A0B12]/30 text-lg text-[#FBF6F1] backdrop-blur" style={{ visibility: index === 0 ? "hidden" : "visible" }}>
                 ‹
               </button>
-              <button type="button" onClick={() => go(1)} aria-label="Trang sau" className="h-11 w-11 rounded-full bg-black/25 text-lg text-white backdrop-blur" style={{ visibility: index === slides.length - 1 ? "hidden" : "visible" }}>
+              <button type="button" onClick={() => go(1)} aria-label="Trang sau" className="h-11 w-11 rounded-full bg-[#2A0B12]/30 text-lg text-[#FBF6F1] backdrop-blur" style={{ visibility: index === slides.length - 1 ? "hidden" : "visible" }}>
                 ›
               </button>
             </div>
@@ -535,7 +537,7 @@ export function WrappedTemplate({
       {slug && (
         <Link
           href={`/site/${slug}/manage`}
-          className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-xs text-[#121212] shadow-lg transition-opacity hover:opacity-90"
+          className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-[#6B1E2C] px-4 py-2.5 text-xs text-white shadow-lg transition-opacity hover:opacity-90"
         >
           ✎ chỉnh sửa
         </Link>
