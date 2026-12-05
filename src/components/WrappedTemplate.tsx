@@ -638,9 +638,20 @@ export function WrappedTemplate({
                 setPaused(false);
               }}
             >
-              <div key={slide.key} className="absolute inset-0">
-                {slide.body}
+              <div key={slide.key} className="absolute inset-0" style={{ animation: "wrapped-enter 0.8s cubic-bezier(.2,.8,.2,1) both" }}>
+                <div className="absolute inset-0" style={{ animation: `wrapped-kenburns ${SLIDE_MS}ms linear both` }}>
+                  {slide.body}
+                </div>
               </div>
+              <span
+                key={`flash-${index}`}
+                aria-hidden
+                className="pointer-events-none absolute inset-0 z-[5]"
+                style={{
+                  background: "radial-gradient(circle at 50% 45%, rgba(246,191,203,.5) 0%, rgba(200,16,46,.22) 40%, rgba(14,6,9,0) 75%)",
+                  animation: "wrapped-flash 0.8s ease-out both",
+                }}
+              />
               {slide.key !== "summary" && <Header year={year} />}
 
               {/* progress */}
