@@ -484,7 +484,7 @@ export default function ManagePage({
           />
           {data.templateId === "wrapped" && (
             <p className="mt-1 text-[11px] text-wine-400">
-              Mỗi dòng dạng “Nhãn: giá trị | ghi chú” là một trang con số (tối đa 5), ví dụ “Tin nhắn đã gửi: 48.210 | trung bình 132 tin mỗi ngày”. Các dòng còn lại là lời nhắn cuối. Ảnh, cột mốc và bài hát bên dưới cũng được dùng.
+              Mỗi dòng dạng “Nhãn: giá trị | ghi chú” là một trang con số (tối đa 5), ví dụ “Tin nhắn đã gửi: 48.210 | trung bình 132 tin mỗi ngày”. Dòng “Kiểu cặp đôi: Người im lặng & người hay nói | câu 1; câu 2; câu 3” thành trang kiểu cặp đôi. Các dòng còn lại là lời nhắn cuối. Ảnh, cột mốc và bài hát bên dưới cũng được dùng.
             </p>
           )}
         </div>

@@ -232,8 +232,67 @@ body {
   from { width: 0%; }
   to { width: 100%; }
 }
+@keyframes wrapped-aurora {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(4cqw, 3cqw) scale(1.1); }
+}
+@keyframes wrapped-grow-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes wrapped-eq {
+  from { transform: scaleY(0.2); }
+  to { transform: scaleY(1); }
+}
+@keyframes wrapped-note {
+  0% { opacity: 0; transform: translateY(0) rotate(-8deg); }
+  20% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(-40cqw) rotate(12deg); }
+}
+@keyframes wrapped-float-up {
+  0% { opacity: 0; transform: translateY(0) scale(0.8); }
+  15% { opacity: 0.7; }
+  100% { opacity: 0; transform: translateY(-120cqw) scale(1.1); }
+}
+@keyframes wrapped-twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.6); }
+  50% { opacity: 1; transform: scale(1); }
+}
+@keyframes wrapped-typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30% { transform: translateY(-1cqw); opacity: 1; }
+}
+@keyframes wrapped-ping {
+  0% { transform: scale(0.7); opacity: 0.9; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+@keyframes wrapped-ring {
+  0%, 50%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(-14deg); }
+  20%, 40% { transform: rotate(14deg); }
+}
+@keyframes wrapped-steam {
+  0% { opacity: 0; transform: translateY(2cqw) scaleY(0.8); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-6cqw) scaleY(1.1); }
+}
+@keyframes wrapped-mend-l {
+  from { transform: translateX(-9cqw) rotate(-18deg); opacity: 0.4; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes wrapped-mend-r {
+  from { transform: translateX(9cqw) rotate(18deg); opacity: 0.4; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes wrapped-beat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.1); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.06); }
+}
 @media (prefers-reduced-motion: reduce) {
-  [style*="wrapped-drift"], [style*="wrapped-spin"] {
+  [style*="wrapped-drift"], [style*="wrapped-aurora"], [style*="wrapped-spin"], [style*="wrapped-float-up"], [style*="wrapped-note"],
+  [style*="wrapped-eq"], [style*="wrapped-twinkle"], [style*="wrapped-ping"], [style*="wrapped-steam"] {
     animation: none !important;
   }
 }

@@ -12,14 +12,14 @@ export default function TemplateWrapped() {
     <WrappedTemplate
       coupleNames="An & Minh"
       startDate="2024-06-10"
-      theme={{ primary: "#3D1119", accent: "#D2AE5C" }}
+      theme={{ primary: "#0E0609", accent: "#E8577A" }}
       letterTitle="Cảm ơn em vì một năm"
       letterBody={
-        "Tin nhắn đã gửi cho nhau: 48.210 | trung bình 132 tin mỗi ngày\nCuộc gọi sau 12 giờ đêm: 312 | dài nhất 4 tiếng 17 phút\nMón ăn chung nhiều nhất: Lẩu Thái | 27 lần, lần nào cũng gọi thêm nấm\nLần giận nhau: 7 | và làm lành đủ cả 7\nNăm nay có nhiều thứ thay đổi, chỉ có em là vẫn vậy.\nNăm sau mình đi Đà Lạt, nuôi thêm một con mèo, và vẫn gọi nhau sau 12 giờ đêm nhé."
+        "Tin nhắn đã gửi cho nhau: 48.210 | trung bình 132 tin mỗi ngày\nCuộc gọi sau 12 giờ đêm: 312 | dài nhất 4 tiếng 17 phút\nMón ăn chung nhiều nhất: Lẩu Thái | 27 lần, lần nào cũng gọi thêm nấm\nLần giận nhau: 7 | và làm lành đủ cả 7\nKiểu cặp đôi: Người im lặng & người hay nói | Một người kể, một người nghe.; Giận nhau không quá một đêm.; Món tráng miệng luôn chia đôi.\nNăm nay có nhiều thứ thay đổi, chỉ có em là vẫn vậy.\nNăm sau mình đi Đà Lạt, nuôi thêm một con mèo, và vẫn gọi nhau sau 12 giờ đêm nhé."
       }
-      songTitle="Perfect"
-      songArtist="Ed Sheeran"
-      songUrl="https://open.spotify.com/track/0tgVpDi06FyKpA1z0VMD4v"
+      songTitle="Người Im Lặng Gặp Người Hay Nói"
+      songArtist="HIEUTHUHAI"
+      songUrl="https://open.spotify.com/track/0wvpRHXXuImyrccNEPAXBo"
       photos={[]}
       milestones={[
         { id: "m1", date: "2026-02-14", title: "Valentine ở Hội An", description: "" },
@@ -28,7 +28,7 @@ export default function TemplateWrapped() {
         { id: "m4", date: "2026-10-03", title: "Nhận nuôi bé mèo Mochi", description: "" },
         { id: "m5", date: "2026-11-28", title: "Lần đầu nấu bữa tối chung", description: "" },
       ]}
-      topBar={<TemplateTopBar className="bg-[#2A0B12] text-[#F3E2D7]/80" />}
+      topBar={<TemplateTopBar className="bg-[#07030A] text-[#F6BFCB]/80" />}
     />
   );
 }
