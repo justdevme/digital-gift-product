@@ -74,6 +74,18 @@ export const TEMPLATES: TemplateInfo[] = [
     coverBg: "#D7BFCA",
     customNote: "màu thẻ kính và dòng chữ trên phiếu hẹn",
   },
+  {
+    id: "wrapped",
+    name: "Năm của mình · Wrapped",
+    occasion: "Tổng kết năm",
+    description:
+      "Một năm yêu nhau kể bằng những trang story rực màu: số ngày bên nhau, bài hát của năm, số tin nhắn, món ăn chung, top khoảnh khắc, và tấm thẻ tổng kết để chụp màn hình khoe.",
+    defaultTheme: { primary: "#121212", accent: "#C6F432" },
+    cover: "/premium/wrapped.webp",
+    coverBg: "#121212",
+    customNote: "các con số, màu sắc và tấm thẻ tổng kết theo năm của hai bạn",
+    badge: "mới",
+  },
 ];
 
 /**

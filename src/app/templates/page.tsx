@@ -7,7 +7,7 @@ import { TEMPLATES } from "@/lib/templates";
 
 export const metadata: Metadata = {
   title: "Chọn mẫu — đắm say",
-  description: "5 mẫu quà cho 5 dịp: Giáng sinh, sinh nhật, kỷ niệm, tỏ tình và làm lành.",
+  description: "6 mẫu quà cho 6 dịp: Giáng sinh, sinh nhật, kỷ niệm, tỏ tình, làm lành và tổng kết năm.",
 };
 
 export default function TemplatesPage() {

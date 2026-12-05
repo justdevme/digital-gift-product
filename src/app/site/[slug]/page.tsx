@@ -8,6 +8,7 @@ import { BirthdayTemplate } from "@/components/BirthdayTemplate";
 import { AnniversaryTemplate } from "@/components/AnniversaryTemplate";
 import { ProposalTemplate } from "@/components/ProposalTemplate";
 import { ApologyTemplate } from "@/components/ApologyTemplate";
+import { WrappedTemplate } from "@/components/WrappedTemplate";
 import { getSite, toPublicSite } from "@/lib/store";
 
 export default async function SitePage({
@@ -79,6 +80,7 @@ export default async function SitePage({
   if (data.templateId === "ky-niem") return <AnniversaryTemplate {...premium} />;
   if (data.templateId === "to-tinh") return <ProposalTemplate {...premium} />;
   if (data.templateId === "lam-lanh") return <ApologyTemplate {...premium} />;
+  if (data.templateId === "wrapped") return <WrappedTemplate {...premium} />;
 
   if (data.templateId === "hop-qua") {
     return (

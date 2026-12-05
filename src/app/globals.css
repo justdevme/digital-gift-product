@@ -211,3 +211,29 @@ body {
     animation: none !important;
   }
 }
+
+/* Wrapped: story slides */
+@keyframes wrapped-pop {
+  0% { opacity: 0; transform: translateY(6cqw) scale(0.92); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes wrapped-rise {
+  0% { opacity: 0; transform: translateY(4cqw); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes wrapped-drift {
+  0% { translate: 0 0; rotate: 0deg; }
+  100% { translate: 4cqw -5cqw; rotate: 12deg; }
+}
+@keyframes wrapped-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes wrapped-bar {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [style*="wrapped-drift"], [style*="wrapped-spin"] {
+    animation: none !important;
+  }
+}

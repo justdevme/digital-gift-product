@@ -62,7 +62,7 @@ const FEATURES: { title: string; text: string; icon: ReactNode }[] = [
 ];
 
 const STEPS = [
-  { title: "Chọn mẫu và dịp", text: "Xem thử cả 5 mẫu như người nhận sẽ thấy trên điện thoại, chọn mẫu hợp với dịp của bạn." },
+  { title: "Chọn mẫu và dịp", text: "Xem thử cả 6 mẫu như người nhận sẽ thấy trên điện thoại, chọn mẫu hợp với dịp của bạn." },
   { title: "Nhắn ảnh, lời và bài hát", text: "Gửi qua Zalo hoặc Messenger. Chúng mình dựng trang rồi gửi bản xem thử để bạn góp ý." },
   { title: "Nhận đường link", text: "Gửi cho người thương vào đúng ngày. Bạn vẫn tự sửa ảnh và lời được sau này." },
 ];
@@ -70,7 +70,7 @@ const STEPS = [
 const PLANS = [
   {
     name: "Mẫu chuẩn",
-    text: "Chọn một trong 5 mẫu, dùng ảnh mở màn của mẫu. Thay ảnh, lời nhắn, bài hát và cột mốc bằng nội dung của bạn.",
+    text: "Chọn một trong 6 mẫu, dùng ảnh mở màn của mẫu. Thay ảnh, lời nhắn, bài hát và cột mốc bằng nội dung của bạn.",
     perks: ["Màn mở đầu của mẫu", "Sổ ảnh lật trang", "Cột mốc kèm video", "Đường link riêng"],
   },
   {
@@ -184,7 +184,7 @@ export default function LandingPage() {
           </p>
           <div className="rise-in mt-8 flex flex-col justify-center gap-3 sm:flex-row md:justify-start" style={{ animationDelay: "0.3s" }}>
             <Link href="/templates" className="rounded-full bg-wine-700 px-8 py-3.5 text-sm font-medium text-white transition-colors hover:bg-wine-800">
-              xem 5 mẫu quà
+              xem 6 mẫu quà
             </Link>
             <ContactLink className="rounded-full border border-wine-700 px-8 py-3.5 text-sm font-medium text-wine-700 transition-colors hover:bg-wine-700 hover:text-white">
               nhắn tư vấn
@@ -206,14 +206,14 @@ export default function LandingPage() {
         <div className="mx-auto max-w-6xl px-6 py-20">
           <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="mb-2 text-[12px] uppercase tracking-[0.3em] text-wine-500">5 dịp · 5 mẫu</p>
+              <p className="mb-2 text-[12px] uppercase tracking-[0.3em] text-wine-500">6 dịp · 6 mẫu</p>
               <h2 className="font-voice text-3xl text-wine-900 sm:text-4xl">Mỗi dịp một câu chuyện riêng</h2>
             </div>
             <Link href="/templates" className="text-sm font-medium text-wine-700 hover:underline">
               xem tất cả mẫu →
             </Link>
           </Reveal>
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
             {TEMPLATES.map((t, i) => (
               <Reveal key={t.id} delay={i * 70}>
                 <Link

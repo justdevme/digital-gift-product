@@ -479,9 +479,14 @@ export default function ManagePage({
           <textarea
             value={data.letterBody}
             onChange={(e) => setData({ ...data, letterBody: e.target.value })}
-            rows={4}
+            rows={data.templateId === "wrapped" ? 8 : 4}
             className="w-full border border-wine-300 rounded-md px-3 py-2 text-sm"
           />
+          {data.templateId === "wrapped" && (
+            <p className="mt-1 text-[11px] text-wine-400">
+              Mỗi dòng dạng “Nhãn: giá trị | ghi chú” là một trang con số (tối đa 5), ví dụ “Tin nhắn đã gửi: 48.210 | trung bình 132 tin mỗi ngày”. Các dòng còn lại là lời nhắn cuối. Ảnh, cột mốc và bài hát bên dưới cũng được dùng.
+            </p>
+          )}
         </div>
 
         {data.templateId === "love-letter" && (

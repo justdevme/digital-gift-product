@@ -13,7 +13,7 @@ const loraSerif = Lora({
 const beVietnamPro = Be_Vietnam_Pro({
   variable: "--font-sans",
   subsets: ["vietnamese", "latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 const charmonman = Charmonman({
@@ -30,13 +30,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "đắm say — quà tặng bằng một đường link",
   description:
-    "Một trang web riêng cho người bạn thương: 5 mẫu cho Giáng sinh, sinh nhật, kỷ niệm, tỏ tình và làm lành, kèm sổ ảnh lật trang và thiết kế chữ riêng.",
+    "Một trang web riêng cho người bạn thương: 6 mẫu cho Giáng sinh, sinh nhật, kỷ niệm, tỏ tình, làm lành và tổng kết năm, kèm sổ ảnh lật trang và thiết kế chữ riêng.",
   openGraph: {
     type: "website",
     locale: "vi_VN",
     siteName: "đắm say",
     title: "đắm say — quà tặng bằng một đường link",
-    description: "5 mẫu quà cho 5 dịp: quả châu khắc tên, bánh sinh nhật, nhẫn vàng, thư niêm sáp và lời xin lỗi trên kính.",
+    description: "6 mẫu quà cho 6 dịp: quả châu khắc tên, bánh sinh nhật, nhẫn vàng, thư niêm sáp, lời xin lỗi trên kính và Wrapped của hai người.",
   },
   twitter: { card: "summary_large_image" },
 };
